@@ -8,6 +8,7 @@
 <meta name="description" content="Part 6 of Which AI for which job: pursuing a goal with several agents. Agentic AI as delegation: intent declared, a child's perimeter narrower than its parent's, an audit tree, and one person who can stop every branch. The most demanding regime, and the one sold first.">
 <title>Pursuing a Goal with Several Agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#131A24; --muted:#5A6675; --line:#D5DBE3; --band:#E9EDF3;
@@ -192,15 +193,87 @@ svg .greenbox rect.box{fill:var(--surface);stroke:var(--nv);stroke-width:1.6}
 svg .colhd{font-size:13.5px;font-weight:600;fill:currentColor}
 svg .yield{font-size:11px;font-weight:600;fill:var(--hot)}
 svg .tnv{fill:var(--nv)}
+
+/* === HOKONOKEN THEME (same configuration as the home page) === */
+header.hud-header { display:block; }
+.hud-header .container { width:100%; }
+svg text { fill:currentColor; }
+
+/* same format as the home page: framed title, section markers, status in the top bar */
+h1 { position:relative; align-self:flex-start; padding:.5rem 1rem; margin:.25rem 0 .5rem; }
+h1::before, h1::after { content:""; position:absolute; width:12px; height:12px; border-color:var(--accent-cyan); border-style:solid; }
+h1::before { top:0; left:0; border-width:2px 0 0 2px; animation:lock-on-top 1.1s cubic-bezier(.16,1,.3,1) .15s both; }
+h1::after  { bottom:0; right:0; border-width:0 2px 2px 0; animation:lock-on-bottom 1.1s cubic-bezier(.16,1,.3,1) .15s both; }
+@keyframes lock-on-top    { from { opacity:0; transform:translate(-26px,-26px); } to { opacity:1; transform:translate(0,0); } }
+@keyframes lock-on-bottom { from { opacity:0; transform:translate(26px,26px); }  to { opacity:1; transform:translate(0,0); } }
+.kicker { letter-spacing:.08em; }
+h2::before { content:"\229E"; color:var(--accent-cyan); font-size:.62em; margin-right:.55em; vertical-align:.12em; }
+.hud-status { color:var(--text-muted); white-space:nowrap; }
+@media (max-width:1099px) { .hud-status { display:none; } }
+:not(pre) > code { overflow-wrap:anywhere; }
+/* one dark palette whatever the viewer's theme; diagram colours keep their meaning */
+:root:root:root { --bg:#090A0F; --surface:#11131C; --ink:#F1F5F9; --muted:#94A3B8; --line:#262A38; --band:#161926; --rh:#F97066; --nv:#86CB3C; --ms:#84ADFF; --oss:#94A1B2; --hot:#FB923C;
+  --accent-cyan:#00F0FF; --accent-amber:#FF9E00; --text-muted:#64748B;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark; }
+body {
+  background-color:var(--bg);
+  background-image:linear-gradient(to right,rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:40px 40px;
+  font-family:var(--font-sans); -webkit-font-smoothing:antialiased; padding-top:0;
+}
+h1,h2,h3 { font-family:var(--font-sans); letter-spacing:-.02em; }
+h1 { font-weight:700; line-height:1.15; }
+.kicker,.eyebrow,.sn,td.n,.series li span,figcaption code,td code,code,pre,pre.cfg,.cfgblock .src,.law .when { font-family:var(--font-mono); }
+.kicker,.eyebrow { color:var(--accent-cyan); }
+a { color:var(--accent-cyan); text-decoration-color:rgba(0,240,255,.35); text-underline-offset:3px; transition:color .2s ease,text-shadow .2s ease; }
+a:hover { text-shadow:0 0 8px rgba(0,240,255,.6); }
+a:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:3px; }
+.sources a,footer a { color:inherit; }
+.sn a,td.n,.series li span,.series li span a { color:var(--accent-cyan); }
+.meta { font-family:var(--font-mono); font-size:.72em; color:var(--text-muted); }
+.takeaways,.tblbox,.svgbox,.notice,.caveats,.cv { border-color:rgba(255,255,255,.08); border-radius:4px; }
+.takeaways h3 { font-family:var(--font-mono); color:var(--muted); }
+.cta { background:rgba(255,158,0,.08); border:1px solid rgba(255,158,0,.25); border-left:3px solid var(--accent-amber); border-radius:4px; }
+.cta strong { color:var(--accent-amber); font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.06em; font-size:.8em; }
+.notice { border-style:solid; border-left:3px solid var(--accent-amber); background:rgba(255,158,0,.06); }
+th { font-family:var(--font-mono); letter-spacing:.06em; }
+a.btn { font-family:var(--font-mono); color:var(--accent-cyan); background:rgba(0,240,255,.05); border:1px solid rgba(0,240,255,.35); border-radius:2px; padding:.45rem .9rem; }
+a.btn:hover,a.btn:focus-visible { background:var(--accent-cyan); color:var(--bg); text-shadow:none; box-shadow:0 0 15px rgba(0,240,255,.4); }
+pre,pre.cfg { border:1px solid rgba(255,255,255,.08); border-radius:4px; }
+hr { border-top-color:rgba(255,255,255,.08); }
+
+/* top bar */
+.hud-header {
+  position:sticky; top:0; z-index:100; margin:0 -20px 32px; padding:0 20px;
+  border-bottom:1px solid rgba(255,255,255,.08); background:rgba(9,10,15,.85); backdrop-filter:blur(12px);
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+}
+.hud-header .container { max-width:960px; margin:0 auto; height:46px; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:1rem; }
+.hud-header .brand { color:var(--ink); font-weight:600; display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+.hud-header .brand::before { content:""; width:8px; height:8px; background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan); animation:pulse-telemetry 3s infinite ease-in-out; }
+.hud-nav { display:flex; gap:1.25rem; }
+.hud-nav a { color:var(--muted); text-decoration:none; white-space:nowrap; }
+.hud-nav a:hover { color:var(--accent-cyan); }
+@media (max-width:559px) { .hud-nav a:not(:first-child) { display:none; } }
+@keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
 </head>
 <body>
+<header class="hud-header">
+  <div class="container">
+    <a class="brand" href="https://hokonoken.github.io/">Hokonoken</a>
+    <span class="hud-status">Not legal advice</span>
+    <nav class="hud-nav"><a href="../">Which AI for which job</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></nav>
+  </div>
+</header>
 <nav class="sn"><a href="../part-5/">&larr; Part 5</a><a href="../">The series</a><span>Part 6 of 6</span></nav>
 <div class="post">
   <span class="kicker">Which AI for which job · part 6 of 6</span>
   <h1>Pursuing a goal with several agents: agentic AI, delegation, intent, and the person who can still stop it</h1>
   <p class="lede">Part 5 ended on a question: when the agent that acts is not the agent that was given the goal, whose perimeter applies, and who is the person with the stop button? This last row is where a system receives a goal rather than a task, splits it, and hands the pieces to other agents, each with its own tools, sometimes in another runtime, sometimes in another organisation. It is the row every deck opens with and the one the fewest organisations run. The map's answer to the question is the sentence the whole series was written for: "agentic" is not a higher level of the same thing, it is a different regime of responsibility, in which the unit of governance is no longer the tool call but the handover.</p>
-  <div class="meta"><span>Hokonoken</span><span>September 2026</span><span>Reading time: 20 min</span><span>Not legal advice · Views are my own, not my employer's</span></div>
+  <div class="meta"><span>Hokonoken</span><span>September 2026 · updated December 2026</span><span>Reading time: 20 min</span><span>Not legal advice · Views are my own, not my employer's</span></div>
 
   <div class="takeaways">
     <h3>Three things to take away</h3>
@@ -284,7 +357,7 @@ svg .tnv{fill:var(--nv)}
   <p>Everything from part 5, once per agent, and five things that exist only because there is more than one.</p>
   <ul>
     <li><strong>A runtime that knows what a handover is.</strong> Intent declared per agent, checked per action; delegation depth and scope narrowing as manifest rules; every delegation logged. The Agent Governance Toolkit, MIT, is the open reference the first series read, at release v4.1.0 of 9 June 2026 and tag v5.0.0 of 27 July 2026.</li>
-    <li><strong>An identity per agent.</strong> SPIRE, v1.15.3 of 21 August 2026, for workloads; the person's identity from Keycloak travelling down the tree with the task, so that a leaf can still say for whom.</li>
+    <li><strong>An identity per agent.</strong> SPIRE, v1.17.0 of 21 December 2026, for workloads; the person's identity from Keycloak travelling down the tree with the task, so that a leaf can still say for whom.</li>
     <li><strong>A boundary protocol, and the discipline to use it as a boundary.</strong> A2A for what crosses a runtime or an organisation, with the card verified, the task bounded, the lifecycle kept in your tree. The Model Context Protocol's current revision moved long-running tool calls into a "tasks" extension with "polling, mid-flight input, and durable handles"; a handle you can poll is a handle you can cancel, and cancellation is the property to test.</li>
     <li><strong>A witness for the tree.</strong> The first series named the open building blocks for an external witness; whichever you choose, the roots leave the process that produced them.</li>
     <li><strong>A budget and a stop at the root.</strong> Set by the person, divided by the orchestrator, enforced by the runtime; a cancel that fans out and is exercised in the gate.</li>
@@ -345,10 +418,10 @@ svg .tnv{fill:var(--nv)}
   <div class="sources">
     <strong>Sources</strong>
     <ol>
-      <li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>, Anthropic, 19 December 2024, the "orchestrator-workers" pattern. <a href="https://www.anthropic.com/engineering/built-multi-agent-research-system">How we built our multi-agent research system</a>, Anthropic, 13 June 2025: the lead agent and subagents, the token figures, the sentence on minor failures, the sentence on coding tasks, and the passage on tracing. Read 24 September 2026.</li>
+      <li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>, Anthropic, 19 December 2024, the "orchestrator-workers" pattern. <a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a>, Anthropic, 13 June 2025: the lead agent and subagents, the token figures, the sentence on minor failures, the sentence on coding tasks, and the passage on tracing. Read 24 September 2026.</li>
       <li><a href="https://a2a-protocol.org/latest/specification/">Agent2Agent (A2A) protocol specification</a>, version 1.0.0 as published, definitions of Agent Card and Task and the sentence on internal state; <a href="https://github.com/a2aproject/A2A">a2aproject/A2A</a>, Apache-2.0, Linux Foundation, release v1.0.1 of 28 May 2026. Read 24 September 2026.</li>
       <li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/">Agentic AI: Threats and Mitigations</a>, OWASP Top 10 for LLM Applications &amp; Generative AI, Agentic Security Initiative. The resource page lists v1.0 of 17 February 2025; the PDF downloaded from it on 24 September 2026 is Version 1.1, December 2025, CC BY-SA 4.0, with seventeen threats, T1 to T17. Quoted: T3 Privilege Compromise, T5 Cascading Hallucination Attacks, T6 Intent Breaking &amp; Goal Manipulation, T8 Repudiation &amp; Untraceability, T9 Identity Spoofing &amp; Impersonation, T10 Overwhelming Human in the Loop, T13 Rogue Agents in Multi-Agent Systems, T16 Insecure Inter-Agent Protocol Abuse.</li>
-      <li><a href="https://github.com/microsoft/agent-governance-toolkit">Agent Governance Toolkit</a>, Microsoft, MIT: the intent, delegation and audit sections as read for part 4 of the first series (maximum delegation depth, scope narrowing, the sub-agent intent check, the audit tree without external witness); release v4.1.0 of 9 June 2026, tag v5.0.0 of 27 July 2026, checked 24 September 2026. <a href="https://github.com/spiffe/spire">SPIRE</a>, Apache-2.0, v1.15.3, 21 August 2026.</li>
+      <li><a href="https://github.com/microsoft/agent-governance-toolkit">Agent Governance Toolkit</a>, Microsoft, MIT: the intent, delegation and audit sections as read for part 4 of the first series (maximum delegation depth, scope narrowing, the sub-agent intent check, the audit tree without external witness); release v4.1.0 of 9 June 2026, tag v5.0.0 of 27 July 2026, checked 24 September 2026 and again 22 December 2026, when the depth limit, scope narrowing and the sub-agent intent check were still on main. <a href="https://github.com/spiffe/spire">SPIRE</a>, Apache-2.0, v1.17.0, 21 December 2026.</li>
       <li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol specification</a>, revision 2026-07-28: the "Tasks" extension on the overview page and item 6 of the <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">key changes</a>. Read 24 September 2026.</li>
       <li>Regulation (EU) 2024/1689 (AI Act): <a href="https://artificialintelligenceact.eu/article/3/">Article 3</a>(1) and (49), <a href="https://artificialintelligenceact.eu/article/12/">Article 12</a>, <a href="https://artificialintelligenceact.eu/article/14/">Article 14</a>, <a href="https://artificialintelligenceact.eu/article/26/">Article 26</a>, <a href="https://artificialintelligenceact.eu/article/73/">Article 73</a>, read 24 September 2026; Article 25(1), Article 50(1), Annex III points 2 and 5, as read for the earlier parts. Regulation (EU) 2016/679 (GDPR), Articles 5(1)(b) and 22; FADP Articles 7, 8 and 21; Directive (EU) 2022/2555 (NIS2), Article 21(2); FINMA Guidance 08/2024. As read for the first series and parts 1 to 5, 22 to 24 September 2026.</li>
       <li><a href="https://hokonoken.github.io/agent-stack-blueprint/">Agent stack blueprint</a>, the first series: part 4 for intent, delegation and the approval hold, part 5 for the audit tree and the witness, part 6 for the rollout gate.</li>

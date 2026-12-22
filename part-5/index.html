@@ -8,6 +8,7 @@
 <meta name="description" content="Part 5 of Which AI for which job: acting within a perimeter. The AI agent with its tools and the augmented workflow as the migration path: the risk is the action, the perimeter is outside the model, and the read / write / commit label is yours to keep.">
 <title>Acting Within a Perimeter</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#131A24; --muted:#5A6675; --line:#D5DBE3; --band:#E9EDF3;
@@ -192,15 +193,87 @@ svg .greenbox rect.box{fill:var(--surface);stroke:var(--nv);stroke-width:1.6}
 svg .colhd{font-size:13.5px;font-weight:600;fill:currentColor}
 svg .yield{font-size:11px;font-weight:600;fill:var(--hot)}
 svg .tnv{fill:var(--nv)}
+
+/* === HOKONOKEN THEME (same configuration as the home page) === */
+header.hud-header { display:block; }
+.hud-header .container { width:100%; }
+svg text { fill:currentColor; }
+
+/* same format as the home page: framed title, section markers, status in the top bar */
+h1 { position:relative; align-self:flex-start; padding:.5rem 1rem; margin:.25rem 0 .5rem; }
+h1::before, h1::after { content:""; position:absolute; width:12px; height:12px; border-color:var(--accent-cyan); border-style:solid; }
+h1::before { top:0; left:0; border-width:2px 0 0 2px; animation:lock-on-top 1.1s cubic-bezier(.16,1,.3,1) .15s both; }
+h1::after  { bottom:0; right:0; border-width:0 2px 2px 0; animation:lock-on-bottom 1.1s cubic-bezier(.16,1,.3,1) .15s both; }
+@keyframes lock-on-top    { from { opacity:0; transform:translate(-26px,-26px); } to { opacity:1; transform:translate(0,0); } }
+@keyframes lock-on-bottom { from { opacity:0; transform:translate(26px,26px); }  to { opacity:1; transform:translate(0,0); } }
+.kicker { letter-spacing:.08em; }
+h2::before { content:"\229E"; color:var(--accent-cyan); font-size:.62em; margin-right:.55em; vertical-align:.12em; }
+.hud-status { color:var(--text-muted); white-space:nowrap; }
+@media (max-width:1099px) { .hud-status { display:none; } }
+:not(pre) > code { overflow-wrap:anywhere; }
+/* one dark palette whatever the viewer's theme; diagram colours keep their meaning */
+:root:root:root { --bg:#090A0F; --surface:#11131C; --ink:#F1F5F9; --muted:#94A3B8; --line:#262A38; --band:#161926; --rh:#F97066; --nv:#86CB3C; --ms:#84ADFF; --oss:#94A1B2; --hot:#FB923C;
+  --accent-cyan:#00F0FF; --accent-amber:#FF9E00; --text-muted:#64748B;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark; }
+body {
+  background-color:var(--bg);
+  background-image:linear-gradient(to right,rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:40px 40px;
+  font-family:var(--font-sans); -webkit-font-smoothing:antialiased; padding-top:0;
+}
+h1,h2,h3 { font-family:var(--font-sans); letter-spacing:-.02em; }
+h1 { font-weight:700; line-height:1.15; }
+.kicker,.eyebrow,.sn,td.n,.series li span,figcaption code,td code,code,pre,pre.cfg,.cfgblock .src,.law .when { font-family:var(--font-mono); }
+.kicker,.eyebrow { color:var(--accent-cyan); }
+a { color:var(--accent-cyan); text-decoration-color:rgba(0,240,255,.35); text-underline-offset:3px; transition:color .2s ease,text-shadow .2s ease; }
+a:hover { text-shadow:0 0 8px rgba(0,240,255,.6); }
+a:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:3px; }
+.sources a,footer a { color:inherit; }
+.sn a,td.n,.series li span,.series li span a { color:var(--accent-cyan); }
+.meta { font-family:var(--font-mono); font-size:.72em; color:var(--text-muted); }
+.takeaways,.tblbox,.svgbox,.notice,.caveats,.cv { border-color:rgba(255,255,255,.08); border-radius:4px; }
+.takeaways h3 { font-family:var(--font-mono); color:var(--muted); }
+.cta { background:rgba(255,158,0,.08); border:1px solid rgba(255,158,0,.25); border-left:3px solid var(--accent-amber); border-radius:4px; }
+.cta strong { color:var(--accent-amber); font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.06em; font-size:.8em; }
+.notice { border-style:solid; border-left:3px solid var(--accent-amber); background:rgba(255,158,0,.06); }
+th { font-family:var(--font-mono); letter-spacing:.06em; }
+a.btn { font-family:var(--font-mono); color:var(--accent-cyan); background:rgba(0,240,255,.05); border:1px solid rgba(0,240,255,.35); border-radius:2px; padding:.45rem .9rem; }
+a.btn:hover,a.btn:focus-visible { background:var(--accent-cyan); color:var(--bg); text-shadow:none; box-shadow:0 0 15px rgba(0,240,255,.4); }
+pre,pre.cfg { border:1px solid rgba(255,255,255,.08); border-radius:4px; }
+hr { border-top-color:rgba(255,255,255,.08); }
+
+/* top bar */
+.hud-header {
+  position:sticky; top:0; z-index:100; margin:0 -20px 32px; padding:0 20px;
+  border-bottom:1px solid rgba(255,255,255,.08); background:rgba(9,10,15,.85); backdrop-filter:blur(12px);
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+}
+.hud-header .container { max-width:960px; margin:0 auto; height:46px; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:1rem; }
+.hud-header .brand { color:var(--ink); font-weight:600; display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+.hud-header .brand::before { content:""; width:8px; height:8px; background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan); animation:pulse-telemetry 3s infinite ease-in-out; }
+.hud-nav { display:flex; gap:1.25rem; }
+.hud-nav a { color:var(--muted); text-decoration:none; white-space:nowrap; }
+.hud-nav a:hover { color:var(--accent-cyan); }
+@media (max-width:559px) { .hud-nav a:not(:first-child) { display:none; } }
+@keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
 </head>
 <body>
+<header class="hud-header">
+  <div class="container">
+    <a class="brand" href="https://hokonoken.github.io/">Hokonoken</a>
+    <span class="hud-status">Not legal advice</span>
+    <nav class="hud-nav"><a href="../">Which AI for which job</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></nav>
+  </div>
+</header>
 <nav class="sn"><a href="../part-4/">&larr; Part 4</a><a href="../">The series</a><a href="../part-6/">Part 6 &rarr;</a></nav>
 <div class="post">
   <span class="kicker">Which AI for which job · part 5 of 6</span>
   <h1>Acting within a perimeter: the AI agent with its tools, and the augmented workflow as the migration path</h1>
   <p class="lede">Part 4 ended on a question: when the worst action is no longer a disclosure but a change in a system, what has to be true before the model is allowed to make it? This row is where a language model's output is an action and a system carries it out. Two ways to build it: in the augmented workflow, an engine decides the path and a model fills one step of it; in the AI agent, the model decides the path, inside a perimeter that someone else drew. Everything the first series built exists for this row. What the row adds is the one thing that series did not have to decide: which actions a model may choose, and where a person stands.</p>
-  <div class="meta"><span>Hokonoken</span><span>September 2026</span><span>Reading time: 20 min</span><span>Not legal advice · Views are my own, not my employer's</span></div>
+  <div class="meta"><span>Hokonoken</span><span>September 2026 · updated December 2026</span><span>Reading time: 20 min</span><span>Not legal advice · Views are my own, not my employer's</span></div>
 
   <div class="takeaways">
     <h3>Three things to take away</h3>
@@ -218,7 +291,7 @@ svg .tnv{fill:var(--nv)}
 
   <h2>Two ways to let a model act</h2>
   <p><strong>The augmented workflow.</strong> A process engine, a BPM tool, a durable-execution runtime, or the robotic process automation many administrations already run, keeps the path: which step follows which, what is retried, what is compensated. One step, sometimes two, calls a model. The step is a function: it takes a document or a record and returns a typed result, extracted fields, a class, a draft, which the engine validates against a schema before it decides the next step. The model never sees a tool. It cannot reach the case system, the ledger or the mailbox, because the step does not offer them. The person stays where the process already put them, at the approval step, and the record is the engine's.</p>
-  <p>That is why this row is the migration path. One step changes, nothing else does, and the engine's own records show, before anyone moves the step to an agent, how often the model's output was accepted, corrected or rejected. Anthropic's 2024 note lists five workflow patterns, "prompt chaining", "routing", "parallelization", "orchestrator-workers" and "evaluator-optimizer", and every one is a path decided in code; only the fourth becomes something else, when the workers are given tools, and that is part 6. The engines are older than the models, which is their merit: Temporal, MIT, v1.32.0 of 11 September 2026; Argo Workflows, Apache-2.0, v4.1.4 of 18 September 2026, already in the first series; Robot Framework, Apache-2.0, v7.5 of 14 September 2026, for the RPA case where the "tool" is a screen. None of them knows what a language model is.</p>
+  <p>That is why this row is the migration path. One step changes, nothing else does, and the engine's own records show, before anyone moves the step to an agent, how often the model's output was accepted, corrected or rejected. Anthropic's 2024 note lists five workflow patterns, "prompt chaining", "routing", "parallelization", "orchestrator-workers" and "evaluator-optimizer", and every one is a path decided in code; only the fourth becomes something else, when the workers are given tools, and that is part 6. The engines are older than the models, which is their merit: Temporal, MIT, v1.33.0 of 17 December 2026; Argo Workflows, Apache-2.0, v4.1.8 of 18 December 2026, already in the first series; Robot Framework, Apache-2.0, v7.5.1 of 2 November 2026, for the RPA case where the "tool" is a screen. None of them knows what a language model is.</p>
   <p><strong>The AI agent.</strong> The same note describes the other case: "open-ended problems where it's difficult or impossible to predict the required number of steps", where the model runs a loop, picks a tool, reads the result, and continues until a stopping condition. It is plain about the price: agents require "some level of trust in its decision-making", and are to be run with "checkpoints" and "stopping conditions". The path is now the model's. What replaces the engine is a perimeter, outside the model, that says which tools exist, who the agent is, what each action may do, when a person must say yes, and what is written down.</p>
   <p>The protocol most agents use to reach their tools has said the same since part 1 quoted it, and the current revision, 2026-07-28, keeps the sentences unchanged: tools are "model-controlled"; "there SHOULD always be a human in the loop with the ability to deny tool invocations"; and "MCP itself cannot enforce these security principles at the protocol level". The revision made the protocol stateless and moved long-running tasks into an extension; the state that matters here, the budget, the stop, the approval, lives in your runtime and your gateway.</p>
 </div>
@@ -294,7 +367,7 @@ svg .tnv{fill:var(--nv)}
   <p>Each part is a control the first series built. What this row adds is the reason it is there.</p>
   <p><strong>The list of tools.</strong> The agent sees the tools on its allowlist and nothing else. The current protocol revision notes that a server's tool list "MAY vary by the authorization presented on the request"; that is the server's half. The gateway's half is the allowlist per agent that the first series placed in front of every MCP server. An agent cannot misuse a tool it was never shown.</p>
   <p><strong>Identity, twice.</strong> The agent has an identity of its own, a workload identity from SPIRE in the first series, and it acts for a person whose identity travels with the task. The gateway checks both. A shared service account is the failure this prevents: the record then says "the agent" wrote the record, and the auditor's question, which agent, for whom, has no answer.</p>
-  <p><strong>A policy per action.</strong> The ceiling is a rule, not a prompt; part 1 said it for the spare-parts agent and this is the mechanism. The gateway evaluates a policy on every call, with the tool, the arguments and both identities as input, and returns allow, deny or hold. The first series showed two ways: a policy engine at the gateway, OPA, Apache-2.0, v1.20.2 of 3 September 2026, and Microsoft's Agent Governance Toolkit, MIT, whose manifest lists the actions that go to a person before execution and bounds arguments by schema, a maximum amount on a transfer, for instance. The toolkit's detail that matters most here: an approval must echo the digest of the exact action, or it counts as a denial.</p>
+  <p><strong>A policy per action.</strong> The ceiling is a rule, not a prompt; part 1 said it for the spare-parts agent and this is the mechanism. The gateway evaluates a policy on every call, with the tool, the arguments and both identities as input, and returns allow, deny or hold. The first series showed two ways: a policy engine at the gateway, OPA, Apache-2.0, v1.23.3 of 16 December 2026, and Microsoft's Agent Governance Toolkit, MIT, whose manifest lists the actions that go to a person before execution and bounds arguments by schema, a maximum amount on a transfer, for instance. The toolkit's detail that matters most here: an approval must echo the digest of the exact action, or it counts as a denial.</p>
   <p><strong>An approval at the commit.</strong> Not at the family, not at the session, at the commit. The person who gives it needs, in the words of Article 26(2), "the necessary competence, training and authority", and must see the exact action, its arguments and its target. Article 14(4)(b)'s "automation bias" applies to approvals as much as to proposals: an agent that asks fifty times an hour is approved by habit, and the toolkit's fatigue threshold exists for that. The hold itself needs a place to live: the first series found it missing in one gateway's design document and present in the toolkit's runtime. It is a component you choose, not a property of the protocol.</p>
   <p><strong>A record per call.</strong> The gateway writes one entry per tool call, with the caller, the tool, the server, the status and a request id, as the first series described; the current protocol revision documents how the trace context travels in the call's metadata, so the call joins the trace of the turn that caused it. Article 12(1) asks that a high-risk system "technically allow for the automatic recording of events (logs) over the lifetime of the system"; Article 26(6) asks the deployer to keep them at least six months. For a system that acts, the log is also the reversal path.</p>
 
@@ -304,10 +377,10 @@ svg .tnv{fill:var(--nv)}
   <h2>What the platform owes them</h2>
   <p>Take part 4's platform, whose gateway, identity and record were built for a read, and give them a write to govern.</p>
   <ul>
-    <li><strong>The tool gateway, with its policy and its hold.</strong> Kuadrant's MCP gateway on Envoy, Apache-2.0, v0.9.0 of 14 August 2026, with Authorino, v0.28.0 of 22 September 2026, for the identity check per tool and server. OPA for the policy per action. The Agent Governance Toolkit for the manifest of held actions, the argument bounds and the digest-echoing approval: latest release v4.1.0 of 9 June 2026, tag v5.0.0 of 27 July 2026. Whichever combination, the gateway is where the read / write / commit label lives.</li>
-    <li><strong>Two identities.</strong> Keycloak, 26.7.4 of 16 September 2026, for the person; SPIRE, v1.15.3 of 21 August 2026, for the agent. Every log entry names both.</li>
+    <li><strong>The tool gateway, with its policy and its hold.</strong> Kuadrant's MCP gateway on Envoy, Apache-2.0, v1.2.0 of 10 December 2026 and in maintenance mode since 14 December 2026, with Authorino, v0.28.2 of 11 December 2026, for the identity check per tool and server. OPA for the policy per action. The Agent Governance Toolkit for the manifest of held actions, the argument bounds and the digest-echoing approval: latest release v4.1.0 of 9 June 2026, tag v5.0.0 of 27 July 2026. Whichever combination, the gateway is where the read / write / commit label lives.</li>
+    <li><strong>Two identities.</strong> Keycloak, 26.8.4 of 21 December 2026, for the person; SPIRE, v1.17.0 of 21 December 2026, for the agent. Every log entry names both.</li>
     <li><strong>An engine for the workflow case.</strong> Temporal, Argo Workflows, or the RPA runtime you already have; the model step behind the model gateway of part 3, its output schema-checked by the engine.</li>
-    <li><strong>A runtime for the agent case, with a budget and a stop.</strong> A budget of actions, time and money as rules the runtime enforces. A stop the person can press that ends the loop and every call in flight. The first series ran agent code in a sandbox, NVIDIA's OpenShell, Apache-2.0, v0.0.116 of 28 August 2026, so that what the agent does beyond its tool calls is recorded too.</li>
+    <li><strong>A runtime for the agent case, with a budget and a stop.</strong> A budget of actions, time and money as rules the runtime enforces. A stop the person can press that ends the loop and every call in flight. The first series ran agent code in a sandbox, OpenShell, started by NVIDIA and a CNCF sandbox project since 26 September 2026, Apache-2.0, v0.1.13 of 16 December 2026, so that what the agent does beyond its tool calls is recorded too.</li>
     <li><strong>A gate that scores actions.</strong> A set of tasks with the expected tool calls, and a gate that scores which tools the agent called, with which arguments, in which order, and whether it stopped. It reruns on every change to the model, the prompt, the tool list or a tool's description, because a tool's description is part of the prompt.</li>
     <li><strong>The record, kept.</strong> The gateway log and the trace, under the six months of Article 26(6) where the system is high-risk, and under the data-protection decision from part 3 either way: the log of an agent that writes to a case file is a record about the person in that file.</li>
   </ul>
@@ -365,10 +438,10 @@ svg .tnv{fill:var(--nv)}
     <ol>
       <li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol specification</a>, revision 2026-07-28, the current revision: the "Security and Trust &amp; Safety" principles on the overview page; the "User Interaction Model" and "Security Considerations" sections of <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Server features: Tools</a>; the <code>ToolAnnotations</code> interface in <a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.ts">schema/2026-07-28/schema.ts</a>, with the defaults quoted; and the <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">key changes</a> since 2025-11-25. Read 24 September 2026. Part 1 quoted revision 2025-06-18; the sentences quoted there are unchanged in the current one.</li>
       <li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>, Anthropic, 19 December 2024: workflows and agents, the five workflow patterns, and the paragraph on when to use agents. Read 24 September 2026.</li>
-      <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP Top 10 for LLM Applications 2025, LLM06: Excessive Agency</a>: the three root causes and the mitigation list. Read 24 September 2026.</li>
+      <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP Top 10 for LLM Applications 2025, LLM06: Excessive Agency</a>: the three root causes and the mitigation list. Read 24 September 2026. Since then, OWASP has published a <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">2026 list</a>, page dated 27 October 2026, in which Excessive Agency is LLM03; the quotations here are from the 2025 entry.</li>
       <li>Regulation (EU) 2024/1689 (AI Act): <a href="https://artificialintelligenceact.eu/article/3/">Article 3</a>(3), (4) and (49); <a href="https://artificialintelligenceact.eu/article/12/">Article 12</a>; <a href="https://artificialintelligenceact.eu/article/14/">Article 14</a>; <a href="https://artificialintelligenceact.eu/article/26/">Article 26</a>; <a href="https://artificialintelligenceact.eu/article/73/">Article 73</a>, read on artificialintelligenceact.eu on 24 September 2026. Article 25(1), Article 50(1) and Annex III points 2 and 5, as read for the earlier parts, 22 and 23 September 2026.</li>
       <li>Regulation (EU) 2016/679 (GDPR), Articles 5(1)(d) and 22; Federal Act on Data Protection (FADP, SR 235.1), Articles 7, 8 and 21; Directive (EU) 2022/2555 (NIS2), Article 21(2); FINMA Guidance 08/2024. As read for the first series and for parts 1 to 4, 22 and 23 September 2026.</li>
-      <li>Repositories, release tags and dates from each repository's GitHub releases page, 24 September 2026: <a href="https://github.com/Kuadrant/mcp-gateway">Kuadrant/mcp-gateway</a>, Apache-2.0, v0.9.0, 14 August 2026; <a href="https://github.com/Kuadrant/authorino">Kuadrant/authorino</a>, Apache-2.0, v0.28.0, 22 September 2026; <a href="https://github.com/open-policy-agent/opa">OPA</a>, Apache-2.0, v1.20.2, 3 September 2026; <a href="https://github.com/microsoft/agent-governance-toolkit">Agent Governance Toolkit</a>, MIT, release v4.1.0, 9 June 2026, tag v5.0.0, 27 July 2026; <a href="https://github.com/keycloak/keycloak">Keycloak</a>, Apache-2.0, 26.7.4, 16 September 2026; <a href="https://github.com/spiffe/spire">SPIRE</a>, Apache-2.0, v1.15.3, 21 August 2026; <a href="https://github.com/temporalio/temporal">Temporal</a>, MIT, v1.32.0, 11 September 2026; <a href="https://github.com/argoproj/argo-workflows">Argo Workflows</a>, Apache-2.0, v4.1.4, 18 September 2026; <a href="https://github.com/robotframework/robotframework">Robot Framework</a>, Apache-2.0, v7.5, 14 September 2026; <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, Apache-2.0, v0.0.116, 28 August 2026.</li>
+      <li>Repositories, release tags and dates from each repository's GitHub releases page, 22 December 2026: <a href="https://github.com/Kuadrant/mcp-gateway">Kuadrant/mcp-gateway</a>, Apache-2.0, v1.2.0, 10 December 2026, README "MCP Gateway is in maintenance mode" since commit 295a0e6 of 14 December 2026; <a href="https://github.com/Kuadrant/authorino">Kuadrant/authorino</a>, Apache-2.0, v0.28.2, 11 December 2026; <a href="https://github.com/open-policy-agent/opa">OPA</a>, Apache-2.0, v1.23.3, 16 December 2026; <a href="https://github.com/microsoft/agent-governance-toolkit">Agent Governance Toolkit</a>, MIT, release v4.1.0, 9 June 2026, tag v5.0.0, 27 July 2026, no later release or tag; <a href="https://github.com/keycloak/keycloak">Keycloak</a>, Apache-2.0, 26.8.4, 21 December 2026; <a href="https://github.com/spiffe/spire">SPIRE</a>, Apache-2.0, v1.17.0, 21 December 2026; <a href="https://github.com/temporalio/temporal">Temporal</a>, MIT, v1.33.0, 17 December 2026; <a href="https://github.com/argoproj/argo-workflows">Argo Workflows</a>, Apache-2.0, v4.1.8, 18 December 2026; <a href="https://github.com/robotframework/robotframework">Robot Framework</a>, Apache-2.0, v7.5.1, 2 November 2026; <a href="https://github.com/ai-openshell/openshell">OpenShell</a>, Apache-2.0, v0.1.13, 16 December 2026, <a href="https://www.cncf.io/projects/openshell/">accepted to the CNCF</a> at Sandbox level on 26 September 2026.</li>
       <li><a href="https://hokonoken.github.io/agent-stack-blueprint/">Agent stack blueprint</a>, the first series: part 1 for the MCP gateway and identity, part 4 for the policy per action, the manifest, the digest-echoing approval and the hold, part 5 for the log entry per tool call, part 6 for the rollout gate.</li>
     </ol>
     <p>Independent work, not affiliated with any regulator, court, standards body, foundation or vendor named. Not legal advice. Product names belong to their owners. Views are my own and do not represent the position of my employer. Text and diagrams: <a href="../LICENSE.md">CC BY 4.0</a>; quoted code and documents stay under their own licences.</p>
