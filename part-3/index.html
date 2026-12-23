@@ -259,6 +259,7 @@ hr { border-top-color:rgba(255,255,255,.08); }
 @keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
+<!-- flow:head --><link rel="stylesheet" href="../flow.css?v=aef9ab6a"><script src="../flow.js?v=aef9ab6a"></script><!-- /flow:head -->
 </head>
 <body>
 <header class="hud-header">
@@ -365,6 +366,50 @@ hr { border-top-color:rgba(255,255,255,.08); }
   </div>
   <div class="legend"><span><i class="sw g1"></i>no language model</span><span><i class="sw g2"></i>content, a person reads</span><span><i class="sw hot"></i>where the person is the control, and where it commits</span><span>Levels from part 1: 2 proposes</span></div>
   <figcaption>Top: the content path, one request from a person to a commit, through the layers of the first series. Nothing here calls a tool; the two hot boxes are a person reading and the commit that follows. The records are OpenTelemetry GenAI spans, whose message content is opt-in, which makes what you log a data-protection decision. Bottom: the three answers to "what is the test", one per family, and what each one yields.</figcaption>
+<!-- flow:spec --><script>
+FLOW(function(h){
+var G=h.G, T=h.T, Q=h.Q, QA=h.QA, D=h.D;
+var F=QA('path.flow');
+var person=G('A person, host app'), gw=G('Model gateway'), gin=G('Guardrails, in'), model=G('The model'),
+    gout=G('Guardrails, out'), reads=G('A person reads'), commit=G('Commit');
+var label={g:G('A label')}, free={g:G('Free text')}, prop={g:G('A proposal')};
+function head(g){return [g.firstElementChild,g.querySelector('.colhd'),g.querySelector('.s')];}
+function beats(g,groups){
+  var notes=[].slice.call(g.querySelectorAll('.note'));
+  var segs=groups.map(function(ix){return {wait:0.9,on:ix.map(function(i){return notes[i];})};});
+  segs.push({wait:0.9,on:[g]});
+  return segs;
+}
+return {kicker:'Which AI for which job · part 3 · the content path and the three tests',
+ css:'svg.fl-stepping rect.box.fl-dm.fl-on{stroke-width:2.2}',
+ steps:[
+ {label:'Request',title:'The content path',text:'One request from a person to a commit, through the layers of the first series. The model gateway is where identity, token quotas and routing live.',
+  start:[T('THE CONTENT PATH'),person],
+  segs:[{d:D(F[0]),on:[gw]}]},
+ {label:'Guardrails, model',title:'Guardrails on both sides of the model',text:'Guardrails sit on both sides of the model: topic, injection and personal data on the way in; facts, tone and leakage on the way out.',
+  start:[gw],
+  segs:[{d:D(F[1]),on:[gin]},{d:D(F[2]),on:[model]},{d:D(F[3]),on:[gout]}]},
+ {label:'A person reads',title:'The person is the control',text:'Nothing here calls a tool; the two hot boxes are a person reading and the commit that follows. Text does nothing until someone reads it and acts; it becomes a commit the moment it is published, accepted or sent.',
+  start:[T('THE CONTENT PATH'),gout],
+  segs:[{d:D(F[4]),on:[reads]},{wait:0.8},{d:D(F[5]),on:[commit]}]},
+ {label:'Records',title:'Records, and the content question',text:'The records are OpenTelemetry GenAI spans, one per model call, whose message content is opt-in, which makes what you log a data-protection decision.',
+  start:[Q('rect.agt'),T('records:')],
+  segs:[{wait:1.4,on:[T('switch them on')]},{wait:0.8}]},
+ {label:'Copilot',title:'The copilot',text:'A copilot is this path with the host application as the first box. It reads what the user can read: the document, the email, the ticket can carry instructions, and the model has no way to tell a document from a command.',
+  start:[person],
+  segs:[{wait:1.2,on:[T('A copilot is this path')]},{wait:0.8}]},
+ {label:'Test: a label',title:'For a label, the test set',text:'Hold out a test set, fix precision and recall per class before the run, choose the threshold with the people who own the queue. Everything from part 2 returns, and the accuracy Article 15(3) wants declared is satisfiable as written.',
+  start:[T('THREE ANSWERS'),head(label.g)],
+  segs:beats(label.g,[[0],[1],[2],[3]])},
+ {label:'Test: free text',title:'For free text, a reference set, a judge, a sample and a probe',text:'A reference set with "good" written as a rubric; a judge that is never the model under test; a sample re-read by people; adversarial probes. What none of it yields is an accuracy: the honest declaration is a pass rate and a date.',
+  start:[T('THREE ANSWERS'),head(free.g)],
+  segs:beats(free.g,[[0],[1],[2],[3]])},
+ {label:'Test: a proposal',title:'For a proposal, behaviour',text:'Rate accepted unchanged, edit distance between what was proposed and what was sent, a sample of unchanged proposals re-read by someone else. A rising unchanged rate is the signal to look at, not the success metric; the re-read sample is the evidence Article 14(4)(b) asks for.',
+  start:[T('THREE ANSWERS'),head(prop.g)],
+  segs:beats(prop.g,[[0],[1],[2],[3]])}
+]};
+});
+</script><!-- /flow:spec -->
 </figure>
 
 <div class="post">

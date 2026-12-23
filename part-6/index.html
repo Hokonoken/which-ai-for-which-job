@@ -259,6 +259,7 @@ hr { border-top-color:rgba(255,255,255,.08); }
 @keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
+<!-- flow:head --><link rel="stylesheet" href="../flow.css?v=aef9ab6a"><script src="../flow.js?v=aef9ab6a"></script><!-- /flow:head -->
 </head>
 <body>
 <header class="hud-header">
@@ -340,6 +341,59 @@ hr { border-top-color:rgba(255,255,255,.08); }
   </div>
   <div class="legend"><span><i class="sw g1"></i>the goal and the person who gave it</span><span><i class="sw hot"></i>orchestrator and workers, each with its own perimeter</span><span><i class="sw" style="border-style:dashed;border-color:var(--muted)"></i>the remote agent, opaque by design</span><span><i class="sw g3"></i>the audit tree</span><span>Level from part 1: 5 delegates</span></div>
   <figcaption>A goal, a person, an orchestrator, and three children: a worker that only reads, a worker that commits through its own gateway and delegates once more, and a remote agent reached through A2A whose tools you cannot see. Every handover narrows the scope and is written to the audit tree on the right, whose leaves are the tool calls of part 5. The dashed line under the branches is the stop: it has to reach every one of them, including the remote task.</figcaption>
+<!-- flow:spec --><script>
+FLOW(function(h){
+var G=h.G, T=h.T, Q=h.Q, QA=h.QA, D=h.D;
+var F=QA('path.flow'), REC=Q('path.tr');
+var cap=T('PURSUING A GOAL');
+var goal=G('The goal'), orch=G('Orchestrator'), tree=G('The audit tree');
+var wA=[G('Worker A'),G('READ')], wB=[G('Worker B'),G('COMMIT')], wB1=G('Worker B.1'), remote=G('Remote agent');
+var nRoot=T('root: the goal'), nNode=[T('node: each handover'),T('to whom, which scope')], nLeaf=T('leaf: each tool call'),
+    nChain=[T('chained, with a root hash'),T('and an external witness')], nGate=[T('what the gate scores'),T('what Article 73')];
+var nUp=T('Results go back up'), nBudget=[T('A child that exhausts'),T('it does not borrow')], nIntent=[T("A child's intent"),T('error, not a warning')];
+var nRemote=[T('You cannot narrow'),T('Authenticate it by its card'),T('not the goal; bound it'),T('your tree; test that cancel'),T('NIS2 21(2)')];
+return {kicker:'Which AI for which job · part 6 · the handover', speed:150, steps:[
+ {label:'Goal',title:'A goal instead of a task',text:'This row is where a system receives a goal rather than a task. The model decides the split, the path and the actions, and a person sees the outcome. Level 5, delegates.',
+  start:[cap,goal],
+  segs:[{d:D(F[0]),on:[orch]}]},
+ {label:'Workers',title:'Inside one runtime',text:'The orchestrator and its workers share a platform, a gateway and an identity provider. A worker that reads has no write tool on its list; a worker that commits carries part 5\'s hold with it.',
+  start:[orch],
+  segs:[{d:D(F[1]),on:[wA]},
+        {d:D(F[2]),par:true,on:[wB]},
+        {wait:0.9,on:[nUp]}]},
+ {label:'Narrower only',title:'Delegation can only narrow',text:'A child gets a subset of the parent\'s tools, a ceiling no higher than the parent\'s, a share of the parent\'s budget, and a depth one less. A sub-agent\'s intent must be a subset of its parent\'s planned actions, and the code raises an error otherwise.',
+  start:[orch,wB],
+  segs:[{d:D(F[4]),on:[wB1,T('delegates once more')]},
+        {wait:0.9,on:[nIntent]}]},
+ {label:'Remote agent',title:'Across runtimes',text:'The Agent2Agent protocol makes the other agent opaque by design. You cannot narrow a perimeter you cannot see: authenticate the agent by its card, give it a task and not the goal, bound the task, keep its lifecycle in your tree, and test that cancelling it works.',
+  start:[orch],
+  segs:[{d:D(F[3]),on:[remote]},
+        {wait:0.9,on:[nRemote]}]},
+ {label:'Budget',title:'A budget, inherited and divided',text:'Tokens, actions, time, money. The person at the root sets it; the orchestrator divides it; a child that exhausts its share stops and reports, it does not borrow.',
+  start:[goal,T('Tokens: about')],
+  segs:[{wait:0.8,on:[orch]},
+        {wait:0.8,on:[wA,wB,remote]},
+        {wait:0.8,on:[wB1,nBudget]}]},
+ {label:'Audit tree',title:'The audit becomes a tree',text:'The root is the goal and the person who gave it. The nodes are the handovers. The leaves are the tool calls. Each entry is chained, with a root hash and a witness outside the process. Article 73\'s report is written from the tree.',
+  start:[orch],
+  segs:[{d:D(REC),on:[tree,T('every handover is written')]},
+        {wait:0.8,on:[nRoot,goal]},
+        {wait:0.8,on:[nNode,wA,wB,wB1,remote]},
+        {wait:0.8,on:[nLeaf]},
+        {wait:0.8,on:[nChain]},
+        {wait:0.8,on:[nGate]}]},
+ {label:'Stop',title:'The stop propagates',text:'For a tree the stop is a cancel that reaches every task in flight, in every runtime, including the remote one through its task lifecycle, and it is tested, not assumed. The person who presses it is one person.',
+  start:[goal,T('STOP')],
+  segs:[{d:'M40 150 L40 500 L335 500',noHead:true},
+        {d:D(F[6]),on:[wA]},
+        {d:'M335 500 L550 500',par:true,noHead:true},
+        {d:D(F[7]),on:[wB1]},
+        {d:'M550 500 L985 500',par:true,noHead:true},
+        {d:D(F[8]),on:[remote]},
+        {d:'M985 500 L1000 500',par:true,noHead:true}]}
+]};
+});
+</script><!-- /flow:spec -->
 </figure>
 
 <div class="post">

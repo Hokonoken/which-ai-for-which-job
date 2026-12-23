@@ -244,6 +244,7 @@ hr { border-top-color:rgba(255,255,255,.08); }
 @keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
+<!-- flow:head --><link rel="stylesheet" href="../flow.css?v=aef9ab6a"><script src="../flow.js?v=aef9ab6a"></script><!-- /flow:head -->
 </head>
 <body>
 <header class="hud-header">
@@ -423,6 +424,51 @@ hr { border-top-color:rgba(255,255,255,.08); }
   </div>
   <div class="legend"><span><i class="sw g1"></i>no language model</span><span><i class="sw g2"></i>content, a person reads</span><span><i class="sw g3"></i>your sources, a person reads</span><span><i class="sw g4"></i>actions in systems</span><span>Autonomy 1 informs · 2 proposes · 3 acts under approval · 4 acts, reviewed after · 5 delegates</span><span>Worst action: read nothing changes · write a record changes, can be reversed · commit money, letters, rights; reversal is a new action</span></div>
   <figcaption>The map. Eight families, sorted by who decides and who acts. The autonomy cells show the range the later parts place jobs at: a predictive model wired to an automatic refusal sits at 4 with no language model in sight, and an agent that only reads, but chooses its reads, sits at 4 too. The last column names the layer of the platform from the first series that carries the risk, and the part where it is described. Levels are a working scale of mine, not a standard; see the note below. Colours group the families by what a failure damages first.</figcaption>
+<!-- flow:spec --><script>
+FLOW(function(h){
+var T=h.T, Q=h.Q, QA=h.QA;
+var rows=QA('g.g1, g.g2, g.g3, g.g4');
+var fams=QA('text.fam');
+function col(x){return QA('text.cell[x="'+x+'"]');}
+function inRow(i,css){return [].slice.call(rows[i].querySelectorAll(css));}
+var HD=T('FAMILY');
+var read=QA('g.bread'), write=QA('g.bwrite'), commit=QA('g.bcommit');
+var fresh=col(915);
+function fr(words){return fresh.filter(function(t){return t.textContent.indexOf(words)===0;});}
+var auto=[0,1,2,3,4,5,6,7].map(function(i){return {wait:0.45,on:[fams[i],inRow(i,'rect.lvl')]};});
+return {kicker:'Which AI for which job · part 1 · reading the map',
+ css:'svg.fl-stepping .fl-bx.fl-on > rect:first-child{stroke-width:1.8;fill:var(--surface)}',
+ steps:[
+ {label:'Two questions',title:'Two questions',text:'Who decides: what produces the output that matters? Who acts: who turns that output into an effect on the world? Eight families then fall into place.',
+  start:[HD,fams],
+  segs:[{wait:0.7,on:[T('WHO DECIDES'),col(272)]},{wait:1.1,on:[T('WHO ACTS'),col(462)]}]},
+ {label:'No language model',title:'No language model',text:'Two of the eight rows contain no language model. They run more of the world\'s AI than the other six combined, and they are the ones nobody calls AI at the budget meeting.',
+  start:[HD],
+  segs:[{wait:0.6,on:[rows[0]]},{wait:0.9,on:[rows[1]]}]},
+ {label:'Content',title:'Content, a person reads',text:'The two content rows are where a person still reads everything before it leaves; the model writes, the human signs.',
+  start:[HD],
+  segs:[{wait:0.6,on:[rows[2]]},{wait:0.9,on:[rows[3]]}]},
+ {label:'Your sources',title:'Your sources, a person reads',text:'The sources row is where the model reads what you own, and the risk becomes who was allowed to see which document.',
+  start:[HD],
+  segs:[{wait:0.6,on:[rows[4]]}]},
+ {label:'Actions',title:'Actions in systems',text:'The three action rows are where the first series lives: the model, or a process around it, changes something in a system.',
+  start:[HD],
+  segs:[{wait:0.6,on:[rows[5]]},{wait:0.9,on:[rows[6]]},{wait:0.9,on:[rows[7]]}]},
+ {label:'Autonomy',title:'The autonomy line',text:'The autonomy line is the one the regulator reads. What places a system high is not the size of its model but who acts on the output: a predictive model wired to an automatic refusal sits at 4 with no language model in sight.',
+  start:[HD,T('AUTONOMY 1 TO 5')],
+  segs:auto},
+ {label:'Worst action',title:'The reversibility line',text:'The reversibility line fixes where the approval goes. A read changes nothing. A write changes a record that can be changed back. A commit moves money, sends a letter, revokes a right; reversal is a new action.',
+  start:[HD,fams,T('WORST ACTION')],
+  segs:[{wait:0.7,on:read},{wait:1.2,on:write},{wait:1.2,on:commit}]},
+ {label:'Freshness',title:'The freshness line',text:'The freshness line decides which failure you will see. A system reasoning from a training run fails by drift; from an index, by confidence; from live data, in the system itself, immediately.',
+  start:[HD,fams,T('DATA AS OF')],
+  segs:[{wait:0.7,on:fr('training run')},{wait:1.2,on:fr('index refresh')},{wait:1.2,on:fr('live')},{wait:1.2,on:fresh}]},
+ {label:'Platform layer',title:'The layer that carries the risk',text:'The last column names the layer of the platform from the first series that carries the risk, and the part where it is described.',
+  start:[HD,fams,T('LAYER THAT CARRIES')],
+  segs:[{wait:0.7,on:col(1035)},{wait:1.1,on:QA('text.ref')}]}
+]};
+});
+</script><!-- /flow:spec -->
 </figure>
 
 <div class="post">
