@@ -259,6 +259,7 @@ hr { border-top-color:rgba(255,255,255,.08); }
 @keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
+<!-- flow:head --><link rel="stylesheet" href="../flow.css?v=aef9ab6a"><script src="../flow.js?v=aef9ab6a"></script><!-- /flow:head -->
 </head>
 <body>
 <header class="hud-header">
@@ -338,6 +339,46 @@ hr { border-top-color:rgba(255,255,255,.08); }
   </div>
   <div class="legend"><span><i class="sw g1"></i>no language model</span><span><i class="sw g3"></i>your sources, a person reads</span><span><i class="sw hot"></i>the copy, and the retrieval that became an action</span><span>Levels from part 1: 2 proposes · 4 acts, reviewed after</span></div>
   <figcaption>Top: ingest. Sources with their access lists go through a parser, then into a vector index or a graph. The copy is the hot box: every chunk or node carries an access list, an as-of date and a source version, or the four properties below cannot be met. Bottom: the question, and who decides what is read. Only agentic RAG is hot: the model chooses the retrieval, which makes it an action through the tool gateway of the first series.</figcaption>
+<!-- flow:spec --><script>
+FLOW(function(h){
+var G=h.G, T=h.T, Q=h.Q, QA=h.QA, D=h.D;
+var F=QA('path.flow'), B=QA('g.bread');
+var src=G('Sources'), parse=G('Parse'), chunk=G('Chunk and embed'), graph=G('Extract entities'), copy=G('The copy');
+var q=G('A question'), capI=T('INGEST'), capA=T('ASK');
+return {kicker:'Which AI for which job · part 4 · the copy, and who decides what to read',
+ steps:[
+ {label:'Ingest',title:'Ingest',text:'Sources with their access lists go through a parser: Docling for layout and OCR, the data stage of this row.',
+  start:[capI,src],
+  segs:[{d:D(F[0]),on:[parse]}]},
+ {label:'Vector or graph',title:'A vector index or a graph',text:'Then into a vector index or a graph: chunks are embedded, or entities and relations are extracted at ingest.',
+  start:[capI,parse],
+  segs:[{d:D(F[1]),on:[chunk]},{d:D(F[2]),par:true,on:[graph]}]},
+ {label:'The copy',title:'The index is a copy',text:'The copy is the hot box: every chunk or node carries an access list, an as-of date and a source version, or the four properties below cannot be met.',
+  start:[capI,chunk,graph],
+  segs:[{d:D(F[3]),on:[copy]},{d:D(F[4]),par:true}]},
+ {label:'Access, erasure',title:'Access and erasure',text:'Access has to be checked at query time, as the user, against the access list that travelled with each chunk. A deletion in the source system that does not propagate to the index is not a deletion.',
+  start:[capI,copy],
+  segs:[{wait:1.6,on:[T('Access:'),T('is checked at query'),T('OWASP LLM08')]},
+        {wait:1.6,on:[T('Erasure:'),T('copy is not a deletion')]}]},
+ {label:'Poisoning, freshness',title:'Poisoning and freshness',text:'The index is fed by a crawler, and a document that contains instructions is, once retrieved, an instruction to the model. And the index is as old as its last ingest: a policy replaced on Monday is answered from the Friday version until the next ingest.',
+  start:[capI,src,copy],
+  segs:[{wait:1.6,on:[T('Poisoning happens here')]},
+        {wait:1.6,on:[T('Freshness happens here')]}]},
+ {label:'Classic RAG',title:'Classic RAG: the retriever decides',text:'The retriever decides what the model sees, by similarity, once. The person is still the control and the system sits at level 2.',
+  start:[capA,q],
+  segs:[{d:D(F[5]),on:[G('Classic RAG'),B[0]]},
+        {wait:1.2,on:[T('The person reads the answer'),T('chunk the user was not'),T('Lewis et al.')]}]},
+ {label:'Agentic RAG',title:'Agentic RAG: the model decides',text:'The model now decides what to search, in which store, how many times, and when to stop. Retrieval has become an action: a tool call through the gateway, run as the user, every query recorded. The system is at level 4.',
+  start:[capA,q],
+  segs:[{d:D(F[6]),on:[G('Agentic RAG'),B[1]]},
+        {wait:1.2,on:[T('Retrieval has become an action'),T('run as the user'),T('Singh et al.')]}]},
+ {label:'Graph RAG',title:'Graph RAG: the ingest decided',text:'The decision about what the model will draw on was taken before any question, by a model, at ingest time. The control moved to the ingest, and so must the review.',
+  start:[capA,q],
+  segs:[{d:D(F[7]),on:[G('Graph RAG'),B[2]]},
+        {wait:1.2,on:[T('Global questions over'),T('who extracted the relation'),T('Edge et al.')]}]}
+]};
+});
+</script><!-- /flow:spec -->
 </figure>
 
 <div class="post">

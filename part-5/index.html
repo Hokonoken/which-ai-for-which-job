@@ -259,6 +259,7 @@ hr { border-top-color:rgba(255,255,255,.08); }
 @keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
+<!-- flow:head --><link rel="stylesheet" href="../flow.css?v=aef9ab6a"><script src="../flow.js?v=aef9ab6a"></script><!-- /flow:head -->
 </head>
 <body>
 <header class="hud-header">
@@ -360,6 +361,59 @@ hr { border-top-color:rgba(255,255,255,.08); }
   </div>
   <div class="legend"><span><i class="sw g1"></i>the engine, deterministic</span><span><i class="sw g2"></i>the model step, a function</span><span><i class="sw hot"></i>the agent, the commit, and the person who can stop it</span><span>Levels from part 1: 3 acts under approval · 4 acts, reviewed after</span></div>
   <figcaption>Top: the augmented workflow. The engine decides the path; the model fills one step and returns a typed value; the approval sits where the process always had it, before the commit. Bottom: the AI agent. The model decides the path, and every tool call crosses the gateway, which is the perimeter: identity, allowlist, policy per action, a hold at the commit, one log entry per call. The three tools carry the label the gateway gave them, not the one the server claims.</figcaption>
+<!-- flow:spec --><script>
+FLOW(function(h){
+var G=h.G, T=h.T, Q=h.Q, QA=h.QA, D=h.D;
+var F=QA('path.flow'), FR=QA('rect.frame'), BACK=Q('path.tr');
+var top=[FR[0],T('AUGMENTED WORKFLOW')], bot=[FR[1],T('AI AGENT')];
+var trigger=G('Trigger'), s1=G('Step 1'), s2=G('Step 2'), s3=G('Step 3'), appr=G('Approval'), sor=[G('System of record'),G('COMMIT',0)];
+var task=[G('A task'),T("with the person's identity")], agent=G('The agent'), gw=G('Tool gateway');
+var nId=T('identity checked'), nList=T('allowlist'), nPol=T('policy per action'), nHold=T('a commit is held'), nLog=T('one log entry');
+var read=[G('Read a record'),G('READ'),T('nothing changes;'),T('part 4 governed it')];
+var write=[G('Write a record'),G('WRITE'),T('another write undoes'),T('safe to retry')];
+var commit=[G('Commit'),G('COMMIT',1),T('reversal is a new action'),T('with its own approval')];
+var label=[T('The label is yours'),T('defaults to destructive'),T('annotations to be untrusted')];
+var person=G('The person with authority');
+return {kicker:'Which AI for which job · part 5 · two ways to let a model act', steps:[
+ {label:'Engine',title:'The augmented workflow',text:'A process engine keeps the path: which step follows which, what is retried, what is compensated.',
+  start:[top,trigger],
+  segs:[{d:D(F[0]),on:[s1]}]},
+ {label:'Model step',title:'The model step',text:'One step calls a model. The step is a function: it takes a document or a record and returns a typed result, which the engine validates against a schema before it decides the next step. The model never sees a tool.',
+  start:[top,s1],
+  segs:[{d:D(F[1]),on:[s2,T('The model never sees')]},
+        {d:D(F[2]),on:[s3]}]},
+ {label:'Approval',title:'Approval before the commit',text:'The person stays where the process already put them, at the approval step: the approval sits where the process always had it, before the commit. The record is the engine\'s.',
+  start:[top,s3],
+  segs:[{d:D(F[3]),on:[appr]},
+        {d:D(F[4]),on:[sor,T('Level 3 while')]}]},
+ {label:'Migration path',title:'The migration path',text:'That is why this row is the migration path. One step changes, nothing else does, and the engine\'s own records show how often the model\'s output was accepted, corrected or rejected.',
+  start:[top,T('Retry, timeout')],
+  segs:[{wait:0.9,on:[s2]}]},
+ {label:'Agent loop',title:'The AI agent',text:'The path is now the model\'s: it runs a loop, picks a tool, reads the result, and continues until a stopping condition. It acts for a person whose identity travels with the task.',
+  start:[bot,task],
+  segs:[{d:D(F[5]),on:[agent]},
+        {d:D(F[6]),on:[gw]},
+        {d:D(BACK)}]},
+ {label:'Gateway',title:'The perimeter',text:'Every tool call crosses the gateway, which is the perimeter, outside the model: identity, allowlist, policy per action, a hold at the commit, one log entry per call.',
+  start:[bot,agent],
+  segs:[{d:D(F[6]),on:[gw]},
+        {wait:0.7,on:[nId]},{wait:0.7,on:[nList]},{wait:0.7,on:[nPol]},{wait:0.7,on:[nHold]},{wait:0.7,on:[nLog]}]},
+ {label:'Labels',title:'Read, write, commit',text:'The three tools carry the label the gateway gave them, not the one the server claims. A tool you have verified changes nothing is a read. A tool whose changes another tool can undo, and which is safe to retry, is a write. A tool that pays, sends, revokes, or reaches outside is a commit.',
+  start:[bot,gw,label],
+  segs:[{d:D(F[7]),on:[read]},
+        {d:D(F[8]),on:[write]},
+        {d:D(F[9]),on:[commit]}]},
+ {label:'Hold',title:'An approval at the commit',text:'Not at the family, not at the session, at the commit. The call is held; the person who gives the approval must see the exact action, its arguments and its target.',
+  start:[bot,agent,gw,nHold,person],
+  segs:[{d:D(F[10]),on:[T('approve or deny')]},
+        {d:D(F[9]),on:[commit]}]},
+ {label:'Denied',title:'Denied',text:'The protocol says "there SHOULD always be a human in the loop with the ability to deny tool invocations". The person with authority can deny a call, reverse it, or stop the loop.',
+  start:[bot,agent,gw,nHold,person],
+  segs:[{d:D(F[10]),on:[T('approve or deny')]},
+        {d:'M820 515 L836 515',bad:true,noHead:true,cross:[845,515]}]}
+]};
+});
+</script><!-- /flow:spec -->
 </figure>
 
 <div class="post">

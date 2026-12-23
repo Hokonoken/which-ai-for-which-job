@@ -253,6 +253,7 @@ hr { border-top-color:rgba(255,255,255,.08); }
 @keyframes pulse-telemetry { 0%,100% { opacity:1; box-shadow:0 0 8px var(--accent-cyan); } 50% { opacity:.35; box-shadow:0 0 2px var(--accent-cyan); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 </style>
+<!-- flow:head --><link rel="stylesheet" href="../flow.css?v=aef9ab6a"><script src="../flow.js?v=aef9ab6a"></script><!-- /flow:head -->
 </head>
 <body>
 <header class="hud-header">
@@ -349,6 +350,44 @@ hr { border-top-color:rgba(255,255,255,.08); }
   </div>
   <div class="legend"><span><i class="sw g1"></i>no language model</span><span><i class="sw hot"></i>the wiring where the law bites</span><span>Levels from part 1: 1 informs · 4 acts, reviewed after</span><span>Worst action: read · write · commit</span></div>
   <figcaption>Top: the six stages a platform owes a model without a language model, with the AI Act article each stage answers and the part of the first series that describes the layer. The retrain loop is the same rollout gate run again. Bottom: the same output wired three ways. Nothing in the model changes between the first wiring and the second; the level, the worst action and the applicable articles all do.</figcaption>
+<!-- flow:spec --><script>
+FLOW(function(h){
+var G=h.G, T=h.T, Q=h.Q, QA=h.QA, D=h.D;
+var fl=QA('path.flow'), fr=QA('rect.frame'), notes=QA('text.note');
+var top=[fr[0],T('THE LIFECYCLE')], bot=[fr[1],T('THE SAME OUTPUT')];
+var data=G('Data and lineage'), train=G('Training and tests'), reg=G('Registry'), serve=G('Serving'), mon=G('Monitoring'), roll=G('Rollout');
+var fn=G('The trained function');
+return {kicker:'Which AI for which job · part 2 · lifecycle and wiring', speed:200, steps:[
+ {label:'Lifecycle',title:'What the platform owes',text:'Take the stack of the first series and remove what this row does not use: no tools, no text, no prompt. What remains is the lifecycle in the figure, and each stage has an open component and an article.',
+  start:[top],
+  segs:[{wait:0.5,on:[data,train,reg,serve,mon,roll]}]},
+ {label:'Data, tests',title:'Data, then tests',text:'Data and lineage: the origin of data, the labelling and cleaning operations, an examination in view of possible biases. Training and tests: a test set held out from training, metrics chosen before the run, a threshold chosen with the business and written down.',
+  start:[top,data],
+  segs:[{d:D(fl[0]),on:[train]}]},
+ {label:'Registry, serving',title:'Registry, then serving',text:'Registry: registered model, version, alias, tags, and the run that produced each version. Serving: the model is a file; the registry that says which file is running is the control.',
+  start:[top,train],
+  segs:[{d:D(fl[1]),on:[reg]},{d:D(fl[2]),on:[serve]}]},
+ {label:'Monitoring, rollout',title:'Monitoring, then rollout',text:'Monitoring: the world moved, the model did not, and nothing errored. Rollout: an analysis that must pass before traffic moves, the old version kept warm for rollback, a person who promotes and is recorded.',
+  start:[top,serve],
+  segs:[{d:D(fl[3]),on:[mon]},{d:D(fl[4]),on:[roll]}]},
+ {label:'Retrain',title:'Retrain',text:'A retrained model is a new model. The retrain loop is the same rollout gate run again.',
+  start:[top,mon,roll],
+  segs:[{d:D(Q('path.tr')),noHead:true,on:[data,T('retrain:')]}]},
+ {label:'One shape',title:'One shape',text:'Inputs go in, one output comes out, and nothing in between is free text. By itself the system is at level 1: it informs. What it needs, and what the law asks of it, depends on what the output is wired to.',
+  start:[bot],
+  segs:[{wait:0.5,on:[fn]}]},
+ {label:'A person decides',title:'A person decides',text:'Article 14 is met by design: the person is the oversight. The residual risk is 14(4)(b), automation bias: a score that is always followed is a rule with extra steps.',
+  start:[bot,fn],
+  segs:[{d:D(fl[5]),on:[G('A person decides'),G('READ'),notes.slice(0,3)]}]},
+ {label:'A rule decides',title:'A rule decides',text:'A score at level 1 becomes a decision at level 4 without one line of the model changing. The Court of Justice of the EU held in December 2023 that a credit score is an "automated individual decision" in so far as the bank gives it "a determining role".',
+  start:[bot,fn],
+  segs:[{d:D(fl[6]),on:[G('A rule decides'),G('COMMIT'),notes.slice(3,7)]}]},
+ {label:'Next system',title:'The next system consumes it',text:'This row is the entrance to many of the rows below it: the document an agent later acts on was read here first, and the error it made travels with the field.',
+  start:[bot,fn],
+  segs:[{d:D(fl[7]),on:[G('The next system'),G('WRITE'),notes.slice(7,10)]}]}
+]};
+});
+</script><!-- /flow:spec -->
 </figure>
 
 <div class="post">
